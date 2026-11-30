@@ -138,5 +138,12 @@
 		background-color: var(--dark);
 		padding: 14px 0;
 		color: var(--white);
+
+		.container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			gap: 40px;
+		}
 	}
 }
