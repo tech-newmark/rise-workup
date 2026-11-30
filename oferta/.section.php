@@ -1,3 +1,3 @@
 <?
-$sSectionName = "Политика конфиденциальности";
+$sSectionName = "Публичная оферта";
 $arDirProperties = array();
