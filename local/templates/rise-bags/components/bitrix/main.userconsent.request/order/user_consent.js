@@ -1,4 +1,5 @@
 ;(function(){
+	var orderConsentItems = new WeakMap();
 
 	function UserConsentControl (params)
 	{
@@ -49,7 +50,9 @@
 			if (items.length > 0)
 			{
 				items.forEach(this.bind, this);
-				this.items = this.items.concat(items);
+					this.items = this.items.concat(items.filter(function (item) {
+						return !item.controlNode.hasAttribute('data-order-consent') || this.items.indexOf(item) === -1;
+					}, this));
 			}
 		},
 		getItems: function()
@@ -75,6 +78,12 @@
 		},
 		bind: function (item)
 		{
+				var isOrderConsent = item.controlNode.hasAttribute('data-order-consent');
+				if (isOrderConsent && item.orderConsentBound)
+				{
+					return;
+				}
+
 			if (item.config.submitEventName)
 			{
 				BX.addCustomEvent(item.config.submitEventName, this.onSubmit.bind(this, item));
@@ -85,6 +94,18 @@
 			}
 
 			BX.bind(item.inputNode, 'click', this.onClick.bind(this, item));
+				if (isOrderConsent)
+				{
+					var openButton = item.controlNode.querySelector('[data-order-consent-open]');
+					if (openButton)
+					{
+						BX.bind(openButton, 'click', function (event) {
+							event.preventDefault();
+							this.requestForItem(item);
+						}.bind(this));
+					}
+					item.orderConsentBound = true;
+				}
 		},
 		createItem: function (context, controlNode)
 		{
@@ -93,6 +114,13 @@
 			{
 				return;
 			}
+
+				var isOrderConsent = controlNode.hasAttribute('data-order-consent');
+				var cachedItem = isOrderConsent && orderConsentItems.get(controlNode);
+				if (cachedItem && cachedItem.inputNode === inputNode && cachedItem.caller === this)
+				{
+					return cachedItem;
+				}
 
 			try
 			{
@@ -114,7 +142,12 @@
 				}
 
 				parameters.caller = this;
-				return new UserConsentControl(parameters);
+					var item = new UserConsentControl(parameters);
+					if (isOrderConsent)
+					{
+						orderConsentItems.set(controlNode, item);
+					}
+					return item;
 			}
 			catch (e)
 			{
@@ -245,6 +278,8 @@
 		popup: {
 			isInit: false,
 			caller: null,
+			keyDownHandler: null,
+			requestId: 0,
 			nodes: {
 				container: null,
 				shadow: null,
@@ -264,6 +299,14 @@
 			{
 				this.hide();
 				BX.onCustomEvent(this, 'reject', []);
+			},
+			onKeyDown: function (event)
+			{
+				if (event.key === 'Escape' || event.keyCode === 27)
+				{
+					event.preventDefault();
+					this.onReject();
+				}
 			},
 			init: function ()
 			{
@@ -347,10 +390,21 @@
 				}
 
 				this.nodes.container.style.display = '';
+				if (!this.keyDownHandler)
+				{
+					this.keyDownHandler = this.onKeyDown.bind(this);
+					BX.bind(document, 'keydown', this.keyDownHandler);
+				}
 			},
 			hide: function ()
 			{
 				this.nodes.container.style.display = 'none';
+				this.requestId++;
+				if (this.keyDownHandler)
+				{
+					BX.unbind(document, 'keydown', this.keyDownHandler);
+					this.keyDownHandler = null;
+				}
 			}
 		},
 
@@ -399,6 +453,7 @@
 			sendData.id = id;
 
 			var cacheHash = this.cache.stringifyKey(sendData);
+			var requestId = ++this.popup.requestId;
 
 			if (!this.popup.isInit)
 			{
@@ -434,9 +489,17 @@
 				})
 				.then((response) => {
 					this.cache.set(cacheHash, response.data.content.html || '');
+					if (this.popup.requestId !== requestId)
+					{
+						return;
+					}
 					this.setTextToPopup(this.cache.getData(cacheHash));
 				})
 				.catch(() => {
+					if (this.popup.requestId !== requestId)
+					{
+						return;
+					}
 					this.popup.hide();
 					alert(BX.message(this.msg.errTextLoad));
 				})

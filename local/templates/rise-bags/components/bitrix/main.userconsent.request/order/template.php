@@ -9,30 +9,29 @@ use Bitrix\Main\Localization\Loc;
 Loc::loadMessages(__DIR__ . '/user_consent.php');
 $config = \Bitrix\Main\Web\Json::encode($arResult['CONFIG']);
 
-$linkClassName = 'main-user-consent-request-announce';
-if ($arResult['URL'])
-{
-	$url = htmlspecialcharsbx(\CUtil::JSEscape($arResult['URL']));
-	$label = htmlspecialcharsbx($arResult['LABEL']);
-	$label = explode('%', $label);
-	$label = implode('', array_merge(
-		array_slice($label, 0, 1),
-		['<a href="' . $url  . '" target="_blank">'],
-		array_slice($label, 1, 1),
-		['</a>'],
-		array_slice($label, 2)
-	));
-}
-else
-{
-	$label = htmlspecialcharsbx($arResult['INPUT_LABEL']);
-	$linkClassName .= '-link';
-}
+$textId = uniqid('rise-order-consent-text-');
 ?>
-<label data-bx-user-consent="<?=htmlspecialcharsbx($config)?>" class="main-user-consent-request">
-	<input type="checkbox" value="Y" <?=($arParams['IS_CHECKED'] ? 'checked' : '')?> name="<?=htmlspecialcharsbx($arParams['INPUT_NAME'])?>">
-	<span class="<?=$linkClassName?>"><?=$label?><?php if ($arParams['REQUIRED']): ?> <span class="main-user-consent-request-announce-required">*</span><?php endif; ?></span>
-</label>
+<div data-bx-user-consent="<?=htmlspecialcharsbx($config)?>" data-order-consent class="main-user-consent-request rise-order-consent">
+	<label class="rise-order-consent__toggle">
+		<input
+			type="checkbox"
+			value="Y"
+			<?=($arParams['IS_CHECKED'] ? 'checked' : '')?>
+			name="<?=htmlspecialcharsbx($arParams['INPUT_NAME'])?>"
+			aria-labelledby="<?=htmlspecialcharsbx($textId)?>"
+			aria-required="<?=($arParams['REQUIRED'] ? 'true' : 'false')?>"
+		>
+	</label>
+	<span id="<?=htmlspecialcharsbx($textId)?>" class="rise-order-consent__text">
+		Нажимая на кнопку «Оформить заказ», вы выражаете
+		<a href="/agreement/" target="_blank" rel="noopener">согласие</a>
+		с
+		<button type="button" class="rise-order-consent__open" data-order-consent-open>офертой</button>
+		и
+		<a href="/politic/" target="_blank" rel="noopener">политикой</a>.
+		<?php if ($arParams['REQUIRED']): ?> <span class="main-user-consent-request-announce-required">*</span><?php endif; ?>
+	</span>
+</div>
 <div data-bx-template="main-user-consent-request-loader" style="display: none;">
 	<div class="main-user-consent-request-popup">
 		<div class="main-user-consent-request-popup-cont">
