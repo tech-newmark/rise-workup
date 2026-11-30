@@ -156,7 +156,7 @@
 		},
 		onClick: function (item, e)
 		{
-			if (item.config.url)
+			if (item.config.url || item.controlNode.hasAttribute('data-order-consent'))
 			{
 				if (item.inputNode.checked)
 				{
