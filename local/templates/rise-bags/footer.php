@@ -77,80 +77,77 @@
 
       <div class="grid__item grid__item--menu">
         <? $APPLICATION->IncludeComponent(
-	"bitrix:menu", 
-	"bottom-menu", 
-	[
-		"TITLE" => "Каталог",
-		"COLUMN_VIEW" => "Y",
-		"ALLOW_MULTI_SELECT" => "N",
-		"CHILD_MENU_TYPE" => "bottom.left",
-		"DELAY" => "N",
-		"MAX_LEVEL" => "1",
-		"MENU_CACHE_GET_VARS" => [
-		],
-		"MENU_CACHE_TIME" => "3600",
-		"MENU_CACHE_TYPE" => "N",
-		"MENU_CACHE_USE_GROUPS" => "Y",
-		"MENU_THEME" => "site",
-		"ROOT_MENU_TYPE" => "bottom_1",
-		"USE_EXT" => "Y",
-		"COMPONENT_TEMPLATE" => "bottom-menu",
-		"TITLE_LINK" => "/catalog/"
-	],
-	false
-); ?>
+          "bitrix:menu",
+          "bottom-menu",
+          [
+            "TITLE" => "Каталог",
+            "COLUMN_VIEW" => "Y",
+            "ALLOW_MULTI_SELECT" => "N",
+            "CHILD_MENU_TYPE" => "bottom.left",
+            "DELAY" => "N",
+            "MAX_LEVEL" => "1",
+            "MENU_CACHE_GET_VARS" => [],
+            "MENU_CACHE_TIME" => "3600",
+            "MENU_CACHE_TYPE" => "N",
+            "MENU_CACHE_USE_GROUPS" => "Y",
+            "MENU_THEME" => "site",
+            "ROOT_MENU_TYPE" => "bottom_1",
+            "USE_EXT" => "Y",
+            "COMPONENT_TEMPLATE" => "bottom-menu",
+            "TITLE_LINK" => "/catalog/"
+          ],
+          false
+        ); ?>
       </div>
 
       <div class="grid__item grid__item--menu">
         <? $APPLICATION->IncludeComponent(
-	"bitrix:menu", 
-	"bottom-menu", 
-	[
-		"TITLE" => "Пошив на заказ",
-		"COLUMN_VIEW" => "Y",
-		"ALLOW_MULTI_SELECT" => "N",
-		"CHILD_MENU_TYPE" => "bottom.left",
-		"DELAY" => "N",
-		"MAX_LEVEL" => "1",
-		"MENU_CACHE_GET_VARS" => [
-		],
-		"MENU_CACHE_TIME" => "3600",
-		"MENU_CACHE_TYPE" => "N",
-		"MENU_CACHE_USE_GROUPS" => "Y",
-		"MENU_THEME" => "site",
-		"ROOT_MENU_TYPE" => "bottom_2",
-		"USE_EXT" => "Y",
-		"COMPONENT_TEMPLATE" => "bottom-menu",
-		"TITLE_LINK" => "/services/poshiv-i-proizvodstvo-na-zakaz/"
-	],
-	false
-); ?>
+          "bitrix:menu",
+          "bottom-menu",
+          [
+            "TITLE" => "Пошив на заказ",
+            "COLUMN_VIEW" => "Y",
+            "ALLOW_MULTI_SELECT" => "N",
+            "CHILD_MENU_TYPE" => "bottom.left",
+            "DELAY" => "N",
+            "MAX_LEVEL" => "1",
+            "MENU_CACHE_GET_VARS" => [],
+            "MENU_CACHE_TIME" => "3600",
+            "MENU_CACHE_TYPE" => "N",
+            "MENU_CACHE_USE_GROUPS" => "Y",
+            "MENU_THEME" => "site",
+            "ROOT_MENU_TYPE" => "bottom_2",
+            "USE_EXT" => "Y",
+            "COMPONENT_TEMPLATE" => "bottom-menu",
+            "TITLE_LINK" => "/services/poshiv-i-proizvodstvo-na-zakaz/"
+          ],
+          false
+        ); ?>
       </div>
 
       <div class="grid__item grid__item--menu">
         <? $APPLICATION->IncludeComponent(
-	"bitrix:menu", 
-	"bottom-menu", 
-	[
-		"TITLE" => "Оптовым клиентам",
-		"COLUMN_VIEW" => "Y",
-		"ALLOW_MULTI_SELECT" => "N",
-		"CHILD_MENU_TYPE" => "left",
-		"DELAY" => "N",
-		"MAX_LEVEL" => "1",
-		"MENU_CACHE_GET_VARS" => [
-		],
-		"MENU_CACHE_TIME" => "3600",
-		"MENU_CACHE_TYPE" => "N",
-		"MENU_CACHE_USE_GROUPS" => "Y",
-		"MENU_THEME" => "site",
-		"ROOT_MENU_TYPE" => "bottom_3",
-		"USE_EXT" => "Y",
-		"COMPONENT_TEMPLATE" => "bottom-menu",
-		"TITLE_LINK" => "/services/optovym-klientam/"
-	],
-	false
-); ?>
+          "bitrix:menu",
+          "bottom-menu",
+          [
+            "TITLE" => "Оптовым клиентам",
+            "COLUMN_VIEW" => "Y",
+            "ALLOW_MULTI_SELECT" => "N",
+            "CHILD_MENU_TYPE" => "left",
+            "DELAY" => "N",
+            "MAX_LEVEL" => "1",
+            "MENU_CACHE_GET_VARS" => [],
+            "MENU_CACHE_TIME" => "3600",
+            "MENU_CACHE_TYPE" => "N",
+            "MENU_CACHE_USE_GROUPS" => "Y",
+            "MENU_THEME" => "site",
+            "ROOT_MENU_TYPE" => "bottom_3",
+            "USE_EXT" => "Y",
+            "COMPONENT_TEMPLATE" => "bottom-menu",
+            "TITLE_LINK" => "/services/optovym-klientam/"
+          ],
+          false
+        ); ?>
       </div>
 
       <div class="grid__item grid__item--menu">
@@ -249,6 +246,16 @@
         array(
           "MODE" => "html",
           "NAME" => "Текст",
+          "TEMPLATE" => "include_area.php",
+        )
+      ); ?>
+
+      <? $APPLICATION->IncludeFile(
+        SITE_DIR . "include/oferta-footer.php",
+        array(),
+        array(
+          "MODE" => "html",
+          "NAME" => "Оферта",
           "TEMPLATE" => "include_area.php",
         )
       ); ?>
