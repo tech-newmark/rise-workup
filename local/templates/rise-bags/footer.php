@@ -251,11 +251,11 @@
       ); ?>
 
       <? $APPLICATION->IncludeFile(
-        SITE_DIR . "include/oferta-footer.php",
+        SITE_DIR . "include/agreement-footer.php",
         array(),
         array(
           "MODE" => "html",
-          "NAME" => "Оферта",
+          "NAME" => "Согласие",
           "TEMPLATE" => "include_area.php",
         )
       ); ?>
