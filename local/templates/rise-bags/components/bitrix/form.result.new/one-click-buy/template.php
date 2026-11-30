@@ -94,7 +94,7 @@
 							<? endif; ?>
 
 							<? if ($arQuestion["STRUCTURE"][0]["FIELD_TYPE"] === "checkbox"): ?>
-								<div class="main-switcher-wrapper<?= ($hasFieldError ? ' invalid-fld' : '') ?>">
+								<div class="main-checkbox-wrapper<?= ($hasFieldError ? ' invalid-fld' : '') ?>">
 									<label for="<?= $arQuestion["STRUCTURE"][0]["ID"] ?>">
 										<input type="checkbox" id="<?= $arQuestion["STRUCTURE"][0]["ID"] ?>" value="<?= $arQuestion["STRUCTURE"][0]["ID"] ?>" name="<?= 'form_' . $arQuestion["STRUCTURE"][0]["FIELD_TYPE"] . '_' . $FIELD_SID . '[]' ?>">
 										<span>

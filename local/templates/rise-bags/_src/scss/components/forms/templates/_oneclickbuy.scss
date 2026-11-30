@@ -105,10 +105,11 @@
 		margin-top: 12px;
 	}
 
-	.main-switcher-wrapper label {
+	.main-checkbox-wrapper {
 		display: flex;
 		gap: 14px;
 		align-items: flex-start;
+		justify-content: flex-start;
 
 		span {
 			text-align: left;
