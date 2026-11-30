@@ -8,7 +8,7 @@ $APPLICATION->SetTitle("Публичная оферта");
 	<div class="container">
 		<div class="content">
 			<? $APPLICATION->IncludeFile(
-				SITE_DIR . "include/oferta.php",
+				SITE_DIR . "include/agreement.php",
 				array(),
 				array(
 					"MODE" => "html",
