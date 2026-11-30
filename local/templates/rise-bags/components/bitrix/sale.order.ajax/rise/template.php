@@ -442,13 +442,16 @@ $this->addExternalJs($templateFolder . '/script.js');
 							<div id="bx-soa-orderSave">
 								<div class="checkbox">
 									<?
-									if ($arParams['USER_CONSENT'] === 'Y'):
+									$consentId = (int)($arParams['USER_CONSENT_IDS'][0] ?? 0);
+
+									if ($arParams['USER_CONSENT'] === 'Y' && $consentId > 0):
 										$APPLICATION->IncludeComponent(
 											'bitrix:main.userconsent.request',
-											'',
+											'order',
 											array(
-												'ID' => $arParams['USER_CONSENT_ID'],
-												'IS_CHECKED' => $arParams['USER_CONSENT_IS_CHECKED'],
+												'ID' => $consentId,
+												'IS_CHECKED' => $arParams['USER_CONSENT_IS_CHECKED_' . $consentId] ?? 'N',
+												'REQUIRED' => $arParams['USER_CONSENT_REQUIRED_' . $consentId] ?? 'N',
 												'IS_LOADED' => $arParams['USER_CONSENT_IS_LOADED'],
 												'AUTO_SAVE' => 'N',
 												'SUBMIT_EVENT_NAME' => 'bx-soa-order-save',

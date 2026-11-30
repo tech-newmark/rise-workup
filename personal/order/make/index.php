@@ -24,7 +24,7 @@ $APPLICATION->SetTitle("Заказы");
 		"DELIVERY_FADE_EXTRA_SERVICES" => "N",
 		"DELIVERY_NO_AJAX" => "N",
 		"DELIVERY_NO_SESSION" => "Y",
-		"DELIVERY_TO_PAYSYSTEM" => "p2d",
+		"DELIVERY_TO_PAYSYSTEM" => "d2p",
 		"DISABLE_BASKET_REDIRECT" => "N",
 		"EMPTY_BASKET_HINT_PATH" => "/",
 		"HIDE_ORDER_DESCRIPTION" => "N",
@@ -128,10 +128,12 @@ $APPLICATION->SetTitle("Заказы");
 		"USE_YM_GOALS" => "N",
 		"COMPONENT_TEMPLATE" => "rise",
 		"USER_CONSENT_IDS" => [
-			0 => "1",
+			0 => "3",
 		],
 		"USER_CONSENT_IS_CHECKED_1" => "Y",
-		"USER_CONSENT_REQUIRED_1" => "Y"
+		"USER_CONSENT_REQUIRED_1" => "Y",
+		"USER_CONSENT_IS_CHECKED_3" => "N",
+		"USER_CONSENT_REQUIRED_3" => "Y"
 	],
 	false
 ); ?>
