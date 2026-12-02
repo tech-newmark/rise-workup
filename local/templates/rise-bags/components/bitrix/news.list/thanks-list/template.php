@@ -19,7 +19,11 @@ $this->setFrameMode(true);
 		</h2>
 		<div class="grid">
 			<div class="grid__item grid__item--yandex">
-				<iframe style="width:100%;height:100%;border:1px solid #e6e6e6;border-radius:8px;box-sizing:border-box" src="https://yandex.ru/maps-reviews-widget/241677942487?comments"></iframe>
+				<iframe
+					loading="lazy"
+					title="Отзывы о компании RISE на Яндекс Картах"
+					style="width:100%;height:100%;border:1px solid #e6e6e6;border-radius:8px;box-sizing:border-box"
+					src="https://yandex.ru/maps-reviews-widget/241677942487?comments"></iframe>
 			</div>
 			<div class="grid__item grid__item--gallery">
 				<h3>Благодарности</h3>
