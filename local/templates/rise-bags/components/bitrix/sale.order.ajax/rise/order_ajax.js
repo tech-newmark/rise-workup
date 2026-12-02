@@ -2497,7 +2497,7 @@ BX.namespace("BX.Sale.OrderAjaxComponent");
 			// 		titleNode,
 			// 		"click",
 			// 		BX.delegate(function () {
-				// 			this.addAnimationEffect(this.authBlockNode, "bx-step-good");
+			// 			this.addAnimationEffect(this.authBlockNode, "bx-step-good");
 			// 		}, this),
 			// 	);
 			// } else {
@@ -5410,6 +5410,21 @@ BX.namespace("BX.Sale.OrderAjaxComponent");
 						}),
 					],
 				});
+
+				// CUSTOM TEXT START
+
+				if (Number(currentPaySystem.ID) === 10) {
+					title.appendChild(
+						BX.create("SMALL", {
+							props: {
+								className: "bx-soa-order-payment-note",
+							},
+							text: "Оплата проходит с применением ККТ, электронный чек отправим на указанный email",
+						}),
+					);
+				}
+
+				// CUSTOM TEXT END
 
 				if (currentPaySystem.PRICE && parseFloat(currentPaySystem.PRICE) > 0) {
 					price = BX.create("UL", {
