@@ -42,7 +42,12 @@ if ($arResult["SECTIONS"]): ?>
 
 
 					<? if ($arSection["DEPTH_LEVEL"] === '1'): ?>
-						<img src="<?= $arSection["PICTURE"]["SRC"] ?>" alt="" width="<?= $arSection["PICTURE"]["WIDTH"] ?>" height="<?= $arSection["PICTURE"]["HEIGHT"] ?>">
+						<img
+							src="<?= $arSection["PICTURE"]["SRC"] ?>"
+							alt=""
+							width="<?= $arSection["PICTURE"]["WIDTH"] ?>"
+							height="<?= $arSection["PICTURE"]["HEIGHT"] ?>"
+							loading="<?= ($arParams["DEFER_SECTION_IMAGES"] ?? "N") === "Y" ? "lazy" : "eager" ?>">
 					<? endif; ?>
 
 					<a href="<?= $arSection["SECTION_PAGE_URL"]; ?>">

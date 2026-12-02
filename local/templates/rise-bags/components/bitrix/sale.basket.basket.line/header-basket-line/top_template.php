@@ -30,7 +30,7 @@ if (!$compositeStub) {
 		<? if ($USER->IsAuthorized()): ?>
 
 			<div class="bx-basket-line-block-section">
-				<a href="?logout=yes&<?= bitrix_sessid_get() ?>">
+				<a href="?logout=yes&<?= bitrix_sessid_get() ?>" aria-label="<?= GetMessage('TSB1_LOGOUT') ?>">
 					<div class="bx-basket-line-block-section-icon">
 						<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 							<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-login' ?> "></use>
@@ -43,20 +43,20 @@ if (!$compositeStub) {
 
 			<? if ($arParams['SHOW_PERSONAL_LINK'] == 'Y'): ?>
 				<div class="bx-basket-line-block-section">
-					<a href="<?= $arParams['PATH_TO_PERSONAL'] ?>">
+					<a href="<?= $arParams['PATH_TO_PERSONAL'] ?>" aria-label="<?= GetMessage('TSB1_PERSONAL') ?>">
 						<div class="bx-basket-line-block-section-icon">
 							<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 								<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-user' ?> "></use>
 							</svg>
 						</div>
-						<span><?= GetMessage('TSB1_PERSONAL') ?>
-					</a></span>
+						<span><?= GetMessage('TSB1_PERSONAL') ?></span>
+					</a>
 				</div>
 			<? endif; ?>
 
 			<? if ($arParams['PATH_TO_PROFILE'] != ''): ?>
 				<div class="bx-basket-line-block-section">
-					<a href="<?= $arParams['PATH_TO_PROFILE'] ?>">
+					<a href="<?= $arParams['PATH_TO_PROFILE'] ?>" aria-label="<?= GetMessage('TSB1_PROFILE') ?>">
 						<div class="bx-basket-line-block-section-icon">
 							<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 								<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-profile' ?> "></use>
@@ -99,7 +99,7 @@ if (!$compositeStub) {
 			?>
 
 			<div class="bx-basket-line-block-section bx-basket-line-block-section--auth">
-				<a href="<?= $pathToAuthorize ?>">
+				<a href="<?= $pathToAuthorize ?>" aria-label="<?= GetMessage('TSB1_LOGIN') ?>">
 					<div class="bx-basket-line-block-section-icon">
 						<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 							<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-login' ?> "></use>
@@ -114,7 +114,7 @@ if (!$compositeStub) {
 					$pathToRegister .= (mb_stripos($pathToRegister, '?') === false ? '?' : '&');
 					$pathToRegister .= 'register=yes&backurl=' . $currentUrl;
 				?>
-					<a href="<?= $pathToRegister ?>">
+					<a href="<?= $pathToRegister ?>" aria-label="<?= GetMessage('TSB1_REGISTER') ?>">
 						<div class="bx-basket-line-block-section-icon">
 							<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 								<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-reg' ?> "></use>
@@ -128,22 +128,22 @@ if (!$compositeStub) {
 	<? endif ?>
 
 	<div class="bx-basket-line-block-section">
-		<a href="/catalog/compare/">
-				<div class="bx-basket-line-block-section-icon">
-					<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
-						<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-compare' ?> "></use>
-					</svg>
-					<span
-						class="bx-basket-line-block-section-label"
-						data-compare-counter
-						<?= $compareCount <= 0 ? 'style="display: none;"' : '' ?>><?= $compareCount ?></span>
-				</div>
-				<span>Сравнение</span>
-			</a>
+		<a href="/catalog/compare/" aria-label="Сравнение">
+			<div class="bx-basket-line-block-section-icon">
+				<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
+					<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-compare' ?> "></use>
+				</svg>
+				<span
+					class="bx-basket-line-block-section-label"
+					data-compare-counter
+					<?= $compareCount <= 0 ? 'style="display: none;"' : '' ?>><?= $compareCount ?></span>
+			</div>
+			<span>Сравнение</span>
+		</a>
 	</div>
 
 	<div class="bx-basket-line-block-section">
-		<a href="/personal/favourite/">
+		<a href="/personal/favourite/" aria-label="Избранное">
 			<div class="bx-basket-line-block-section-icon">
 				<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 					<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-heart' ?> "></use>
@@ -159,7 +159,7 @@ if (!$compositeStub) {
 
 	<div class="bx-basket-line-block-section">
 		<? if (!$arResult["DISABLE_USE_BASKET"]): ?>
-			<a href="<?= $arParams['PATH_TO_BASKET'] ?>">
+			<a href="<?= $arParams['PATH_TO_BASKET'] ?>" aria-label="<?= GetMessage('TSB1_CART') ?>">
 				<div class="bx-basket-line-block-section-icon">
 					<svg width="24" height="20" role="img" aria-hidden="true" focusable="false">
 						<use xlink:href="<?= SITE_TEMPLATE_PATH . '/_dist/sprite.svg#icon-cart' ?> "></use>

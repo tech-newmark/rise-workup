@@ -245,8 +245,8 @@
             false
           ); ?>
           <button class="main-btn callback-btn" data-form-id="1">Заказать звонок</button>
-          <button class="menu-opener">
-            <svg width='24' height='24' role='img' aria-hidden='true' focusable='false'>
+          <button class="menu-opener" aria-label="Меню сайта">
+            <svg width='24' height='24' aria-hidden='true' focusable='false'>
               <use xlink:href='<?= SITE_TEMPLATE_PATH ?>/_dist/sprite.svg#icon-burger'></use>
             </svg>
           </button>
