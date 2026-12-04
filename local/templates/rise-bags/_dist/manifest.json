@@ -27,14 +27,21 @@
     "file": "fonts/SegoeUI-Regular.BE5lHcPA.woff2",
     "src": "local/templates/rise-bags/_src/fonts/SegoeUI-Regular.woff2"
   },
+  "local/templates/rise-bags/_src/images/rise-icon.svg": {
+    "file": "images/rise-icon.DPrFE86J.svg",
+    "src": "local/templates/rise-bags/_src/images/rise-icon.svg"
+  },
   "local/templates/rise-bags/_src/js/index.js": {
-    "file": "template_scripts.CWQlpVLF.js",
+    "file": "template_scripts.5AMRL1AS.js",
     "name": "script",
     "src": "local/templates/rise-bags/_src/js/index.js",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "images/rise-icon.DPrFE86J.svg"
+    ]
   },
   "local/templates/rise-bags/_src/scss/template.scss": {
-    "file": "template_styles.B8KlRnau.css",
+    "file": "template_styles.B-mZPvoP.css",
     "src": "local/templates/rise-bags/_src/scss/template.scss",
     "isEntry": true,
     "name": "template",

@@ -728,4 +728,10 @@ $APPLICATION->IncludeComponent(
 );
 unset($arIndexFaqFilter); ?>
 
+<div class="section">
+	<div class="container">
+		<? include_once($_SERVER["DOCUMENT_ROOT"] . SITE_TEMPLATE_PATH . "/site-blocks/map.php");  ?>
+	</div>
+</div>
+
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

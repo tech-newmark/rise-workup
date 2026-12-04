@@ -1,0 +1,92 @@
+@use "/node_modules/leaflet/dist/leaflet.css";
+
+.map {
+	height: 400px;
+	position: relative;
+	z-index: 0;
+	border-radius: var(--base-br);
+
+	.leaflet-bar {
+		border: 0;
+		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+
+		a {
+			border: none;
+			padding: 4px 10px;
+			width: 36px;
+			height: 30px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			&:first-child {
+				border-radius: 7px 7px 0 0;
+			}
+
+			&:last-child {
+				border-radius: 0 0 7px 7px;
+			}
+		}
+	}
+}
+
+.map {
+	&__wrapper {
+		height: 400px;
+		position: relative;
+		border-radius: 10px;
+		overflow: hidden;
+	}
+
+	&__buttons {
+		position: absolute;
+		width: 100%;
+		max-width: 100%;
+		padding: 20px 10px;
+		bottom: 0;
+		left: 0;
+		justify-content: center;
+		z-index: 1;
+		display: flex;
+		gap: 10px 20px;
+		flex-wrap: wrap;
+	}
+
+	&__button {
+		padding: 14px 23px;
+		background-color: var(--white);
+		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+		border-radius: 10px;
+
+		&:hover {
+			opacity: 0.9;
+		}
+
+		span {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			border-radius: 10px;
+
+			&::before {
+				content: "";
+				width: 20px;
+				min-height: 24px;
+				background-repeat: no-repeat;
+				background-size: contain;
+			}
+		}
+
+		&--yandex {
+			span::before {
+				background-image: url("../../images/yandex-pin.svg");
+			}
+		}
+
+		&--2gis {
+			span::before {
+				background-image: url("../../images/2gis-pin.svg");
+			}
+		}
+	}
+}
