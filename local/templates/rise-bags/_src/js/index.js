@@ -14,3 +14,4 @@ import "./modules/multilevel-menu";
 import "./modules/header-height";
 import "./modules/table-wrapper.js";
 import "./modules/email-validation";
+import "./modules/leaflet-map.js";

@@ -18,6 +18,7 @@
 		"@fancyapps/ui": "^5.0.36",
 		"custom-select": "^1.1.15",
 		"imask": "^7.6.1",
+		"leaflet": "^1.9.4",
 		"swiper": "^12.1.2",
 		"vue": "^3.5.26"
 	},
